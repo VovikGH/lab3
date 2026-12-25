@@ -2,6 +2,10 @@
 #include "queue.h"
 
 int enqueue(Queue *queue, int value) {
+    if (queue == NULL) {
+        return 0;
+    }
+
     Node *node = malloc(sizeof(Node));
 
     if (node == NULL) {
@@ -23,7 +27,7 @@ int enqueue(Queue *queue, int value) {
 }
 
 int dequeue(Queue *queue, int *out) {
-    if (queue->head == NULL) {
+    if (queue == NULL || out == NULL || queue->head == NULL) {
         return 0;
     }
 
@@ -42,6 +46,10 @@ int dequeue(Queue *queue, int *out) {
 }
 
 void queue_clear(Queue *queue) {
+    if (queue == NULL) {
+        return;
+    }
+    
     int value;
 
     while (dequeue(queue, &value)) {}
